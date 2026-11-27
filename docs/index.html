@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART WASTE AI — Project Showcase</title>
+  <style>
+    :root {
+      --bg: #060b16;
+      --surface: #0e1628;
+      --surface-2: #15213a;
+      --border: rgba(56, 189, 248, 0.18);
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 36px 20px 28px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      margin: 16px 0 12px;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 28px 0 36px;
+    }
+
+    .stat-card {
+      background: linear-gradient(145deg, rgba(21, 33, 58, 0.9), rgba(14, 22, 40, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .stat-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--cyan);
+      direction: ltr;
+    }
+
+    .stat-lbl {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    section {
+      background: rgba(14, 22, 40, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 span.tag {
+      font-size: 0.78rem;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .pipe-step {
+      background: var(--surface-2);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pipe-step.active, .pipe-step:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .pipe-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #06101f;
+      background: var(--cyan);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .pipe-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .pipe-desc { font-size: 0.87rem; color: var(--muted); }
+
+    .pipe-detail {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border-right: 4px solid var(--cyan);
+      font-size: 0.95rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.93rem;
+    }
+
+    td, th {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      text-align: right;
+    }
+
+    th { color: var(--cyan); font-weight: 700; width: 38%; }
+    td code {
+      direction: ltr;
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.95);
+      color: #7dd3fc;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .class-btn {
+      background: var(--surface-2);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .class-btn:hover, .class-btn.selected {
+      transform: translateY(-2px);
+      border-color: var(--accent, var(--cyan));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+    }
+
+    .class-en {
+      font-weight: 800;
+      font-size: 1rem;
+      direction: ltr;
+      color: var(--accent, var(--cyan));
+    }
+
+    .class-ar { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+    .warning-box {
+      margin-top: 14px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.93rem;
+      color: #fde68a;
+    }
+
+    .copy-box {
+      background: #070d1a;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+    }
+
+    .btn {
+      margin-top: 12px;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-top">
+        <span class="pulse"></span>
+        EDGE AI • RASPBERRY PI 3 • LITERT
+      </div>
+      <h1>SMART WASTE AI</h1>
+      <p class="subtitle">
+        نظام ذكي مستقل لفرز المخلفات تلقائيًا بالرؤية الحاسوبية والذكاء الاصطناعي على Raspberry Pi 3،
+        مع واجهة شاشة لمسية 1024×600 وتوجيه ميكانيكي ذكي لـ 6 فئات من المخلفات.
+      </p>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">84.16%</div>
+        <div class="stat-lbl">دقة التحقق (Validation)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">~101 ms</div>
+        <div class="stat-lbl">زمن التحليل على Raspberry Pi 3</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">2.21M</div>
+        <div class="stat-lbl">عدد المعاملات (Parameters)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">6 Classes</div>
+        <div class="stat-lbl">فئات الفرز الذكي</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">8.9 MB</div>
+        <div class="stat-lbl">حجم ملف الموديل (TFLite)</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>كيف يعمل النظام؟ <span class="tag">Interactive Pipeline</span></h2>
+      <p style="color: var(--muted); font-size: 0.95rem;">اضغط على أي مرحلة لتفاصيلها التقنية:</p>
+      <div class="pipeline" id="pipeline">
+        <div class="pipe-step active" data-info="الكاميرا تلتقط إطارًا حيًا بدقة 640×480 عبر V4L2 على Raspberry Pi بسرعة فتح ~436ms، وتُرسل الصورة لوحدة التحليل مع الحفاظ على بث الفيديو للشاشة.">
+          <div class="pipe-num">01</div>
+          <div class="pipe-title">التقاط الصورة</div>
+          <div class="pipe-desc">USB / CSI Camera</div>
+        </div>
+        <div class="pipe-step" data-info="تُحول الصورة من BGR إلى RGB وتُصغر إلى 128×128 بصيغة float32 بقيم 0..255، ثم يحللها نموذج MobileNetV2 عبر ai-edge-litert + XNNPACK في ~100–115ms.">
+          <div class="pipe-num">02</div>
+          <div class="pipe-title">تحليل الذكاء الاصطناعي</div>
+          <div class="pipe-desc">MobileNetV2 LiteRT</div>
+        </div>
+        <div class="pipe-step" data-info="بدل القرار اللحظي الخاطئ، يجمع النظام 5 إطارات متتالية (Multi-frame Voting) ويشترط اتفاق 4 إطارات فوق حد الثقة (75% قابل للتعديل) مع منع فرز نفس القطعة مرتين.">
+          <div class="pipe-num">03</div>
+          <div class="pipe-title">التصويت ومنع التكرار</div>
+          <div class="pipe-desc">Smart Decision Logic</div>
+        </div>
+        <div class="pipe-step" data-info="يُصدر النظام أمر الفرز لمحرك الخطوات 28BYJ-48 عبر ULN2003 للتحرك لزاوية الصندوق المطلوب (حالة Sorting)، ثم ينتظر سقوط القطعة ويعود تلقائيًا لنقطة الصفر (Returning -> Done).">
+          <div class="pipe-num">04</div>
+          <div class="pipe-title">الفرز والعودة للصفر</div>
+          <div class="pipe-desc">28BYJ-48 + Homing</div>
+        </div>
+      </div>
+      <div class="pipe-detail" id="pipe-detail">
+        الكاميرا تلتقط إطارًا حيًا بدقة 640×480 عبر V4L2 على Raspberry Pi بسرعة فتح ~436ms، وتُرسل الصورة لوحدة التحليل مع الحفاظ على بث الفيديو للشاشة.
+      </div>
+    </section>
+
+    <section>
+      <h2>التشريح التقني لنموذج الذكاء الاصطناعي <span class="tag">smart_waste_model_improved.tflite</span></h2>
+      <div class="two-col">
+        <div>
+          <table>
+            <tr><th>المعمارية الأساسية</th><td><code>MobileNetV2 (1.00, 128)</code></td></tr>
+            <tr><th>شكل الإدخال</th><td><code>[1, 128, 128, 3]</code> <code>float32</code></td></tr>
+            <tr><th>شكل الإخراج</th><td><code>[1, 6]</code> <code>float32</code> (Softmax)</td></tr>
+            <tr><th>إجمالي الـ Tensors</th><td><code>177</code> (منها <code>109</code> Tensor أوزان)</td></tr>
+            <tr><th>المعاملات (Weights)</th><td><code>2,214,506</code> parameter</td></tr>
+          </table>
+        </div>
+        <div>
+          <table>
+            <tr><th>العمليات الداخلية</th><td><code>68</code> عملية (Ops)</td></tr>
+            <tr><th>طبقات الالتفاف</th><td><code>35 CONV_2D</code> + <code>17 DEPTHWISE_CONV_2D</code></td></tr>
+            <tr><th>العمليات التجميعية</th><td><code>11 ADD</code> + <code>1 MEAN</code> (GlobalAvgPool)</td></tr>
+            <tr><th>رأس التصنيف</th><td><code>Dense (1280 -> 6)</code> + <code>SOFTMAX</code></td></tr>
+            <tr><th>بيانات التدريب</th><td><code>2,527</code> صورة (<code>2,022</code> تدريب / <code>505</code> تحقق)</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="warning-box">
+        <strong>معلومة هندسية حرجة:</strong> النموذج يحتوي داخليًا على طبقة <code>Rescaling</code> (عمليتي <code>MUL</code> + <code>ADD</code> في بداية الرسم البياني)، لذلك يجب تغذيته بقيم RGB بين <code>0</code> و<code>255</code> كـ <code>float32</code> مباشرةً دون أي تطبيع خارجي.
+      </div>
+    </section>
+
+    <section>
+      <h2>فئات التصنيف الستة <span class="tag">labels.txt</span></h2>
+      <p style="color: var(--muted); font-size: 0.94rem;">اضغط على أي فئة لمعرفة ترتيبها في الموديل:</p>
+      <div class="classes-grid" id="classes-grid"></div>
+      <div class="pipe-detail" id="class-detail">اختر فئة لعرض رقمها في مصفوفة المخرجات [1, 6].</div>
+    </section>
+
+    <section>
+      <h2>ملخص جاهز للإرسال للفريق <span class="tag">Shareable Summary</span></h2>
+      <div class="copy-box" id="share-text">🚀 مشروع Smart Waste AI — نظام فرز مخلفات ذكي ذاتي التشغيل على Raspberry Pi 3
+
+📌 الفكرة:
+جهاز متكامل يلتقط صورة المخلفات بالكاميرا، يحللها محليًا بالذكاء الاصطناعي (بدون إنترنت أو كمبيوتر خارجي)، يعرض التصنيف ونسبة الثقة على شاشة لمس 1024×600، ثم يوجّه القطعة ميكانيكيًا للصندوق المناسب عبر محرك Stepper 28BYJ-48 ويعود لنقطة البداية.
+
+🧠 مواصفات الموديل (smart_waste_model_improved.tflite):
+• المعمارية: MobileNetV2 (128×128×3 RGB float32) بحجم 8.9 MB
+• الحجم الداخلي: 177 Tensor | 2,214,506 Parameter | 35 Conv2D + 17 DepthwiseConv2D
+• الفئات (6): cardboard | glass | metal | paper | plastic | trash
+• دقة التحقق: 84.16% على 2,527 صورة
+• السرعة على Raspberry Pi 3: ~101 ms للصورة عبر LiteRT + XNNPACK
+• ملاحظة مهمة: الموديل فيه Rescaling داخلي (الإدخال 0..255 float32 مباشرة).
+
+🛡️ الذكاء الإضافي بالنظام:
+Multi-frame Voting • Confidence Threshold • Duplicate Prevention • Auto Homing • Error Recovery</div>
+      <button class="btn" onclick="copySummary()">نسخ الملخص لمشاركته</button>
+      <span id="copy-msg" style="margin-right: 12px; color: var(--emerald); font-weight: 700;"></span>
+    </section>
+
+    <footer>
+      Smart Waste AI • Built for Edge Inference on Raspberry Pi 3 &amp; LiteRT
+    </footer>
+  </div>
+
+  <script>
+    const steps = document.querySelectorAll(".pipe-step");
+    const detail = document.getElementById("pipe-detail");
+    steps.forEach((step) => {
+      step.addEventListener("click", () => {
+        steps.forEach((s) => s.classList.remove("active"));
+        step.classList.add("active");
+        detail.textContent = step.dataset.info;
+      });
+    });
+
+    const classes = [
+      { idx: 0, en: "CARDBOARD", ar: "كرتون", color: "#d97706", note: "صناديق وعبوات الكرتون المقوى" },
+      { idx: 1, en: "GLASS", ar: "زجاج", color: "#0ea5e9", note: "الزجاجات والعبوات الزجاجية" },
+      { idx: 2, en: "METAL", ar: "معدن", color: "#94a3b8", note: "العلب المعدنية والألومنيوم" },
+      { idx: 3, en: "PAPER", ar: "ورق", color: "#10b981", note: "الأوراق والمستندات الورقية" },
+      { idx: 4, en: "PLASTIC", ar: "بلاستيك", color: "#3b82f6", note: "الزجاجات والعبوات البلاستيكية" },
+      { idx: 5, en: "TRASH", ar: "نفايات أخرى", color: "#ef4444", note: "المخلفات العامة غير القابلة للتصنيف ضمن الفئات الخمس" },
+    ];
+
+    const grid = document.getElementById("classes-grid");
+    const classDetail = document.getElementById("class-detail");
+    classes.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.className = "class-btn";
+      btn.style.setProperty("--accent", c.color);
+      btn.innerHTML = `<div class="class-en">${c.en}</div><div class="class-ar">${c.ar}</div>`;
+      btn.onclick = () => {
+        document.querySelectorAll(".class-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        classDetail.textContent = `الفئة رقم [${c.idx}] في labels.txt: ${c.en} (${c.ar}) — ${c.note}.`;
+      };
+      grid.appendChild(btn);
+    });
+
+    function copySummary() {
+      const text = document.getElementById("share-text").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const msg = document.getElementById("copy-msg");
+        msg.textContent = "تم النسخ بنجاح!";
+        setTimeout(() => { msg.textContent = ""; }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
